@@ -230,22 +230,22 @@ export default function Projects() {
   return (
     <>
       {/* ── PROJECTS ── */}
-      <section id="projects" className="py-24 px-6">
-        <h2 className="text-4xl text-center font-bold mb-20">Projects</h2>
+      <section id="projects" className="py-16 md:py-24 px-4 md:px-6">
+        <h2 className="text-3xl md:text-4xl text-center font-bold mb-12 md:mb-20">Projects</h2>
 
-        <div className="max-w-7xl mx-auto space-y-20">
+        <div className="max-w-7xl mx-auto space-y-14 md:space-y-20">
           {categories.map((cat) => (
             <div key={cat.label}>
               {/* Category label */}
               <div className="flex items-center gap-4 mb-8">
-                <h3 className="text-xl font-semibold text-white/60 whitespace-nowrap">
+                <h3 className="text-lg md:text-xl font-semibold text-white/60 md:whitespace-nowrap">
                   {cat.label}
                 </h3>
                 <div className="flex-1 h-px bg-white/10" />
               </div>
 
               {/* Project cards */}
-              <div className="grid md:grid-cols-4 gap-8">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
                 {cat.projects.map((p, i) => (
                   <FlipCard key={i} project={p} />
                 ))}
@@ -256,13 +256,13 @@ export default function Projects() {
       </section>
 
       {/* ── HACKATHON PROJECTS ── */}
-      <section id="hackathons" className="py-24 px-6">
-        <h2 className="text-4xl text-center font-bold mb-20">Hackathon Projects</h2>
+      <section id="hackathons" className="py-16 md:py-24 px-4 md:px-6">
+        <h2 className="text-3xl md:text-4xl text-center font-bold mb-12 md:mb-20">Hackathon Projects</h2>
 
         {hackathons.length === 0 ? (
           <p className="text-center text-white/30 text-sm">Coming soon.</p>
         ) : (
-          <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
+          <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-6 md:gap-8">
             {hackathons.map((h, i) => (
               <HackathonCard key={i} hackathon={h} />
             ))}
@@ -271,13 +271,13 @@ export default function Projects() {
       </section>
 
       {/* ── CERTIFICATIONS ── */}
-      <section id="certifications" className="py-24 px-6">
-        <h2 className="text-4xl text-center font-bold mb-20">Certifications</h2>
+      <section id="certifications" className="py-16 md:py-24 px-4 md:px-6">
+        <h2 className="text-3xl md:text-4xl text-center font-bold mb-12 md:mb-20">Certifications</h2>
 
         {certifications.length === 0 ? (
           <p className="text-center text-white/30 text-sm">Coming soon.</p>
         ) : (
-          <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
+          <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-6 md:gap-8">
             {certifications.map((c, i) => (
               <CertificationCard key={i} cert={c} />
             ))}
@@ -286,13 +286,13 @@ export default function Projects() {
       </section>
 
       {/* ── PUBLICATIONS ── */}
-      <section id="publications" className="py-24 px-6">
-        <h2 className="text-4xl text-center font-bold mb-20">Publications</h2>
+      <section id="publications" className="py-16 md:py-24 px-4 md:px-6">
+        <h2 className="text-3xl md:text-4xl text-center font-bold mb-12 md:mb-20">Publications</h2>
 
         {publications.length === 0 ? (
           <p className="text-center text-white/30 text-sm">Coming soon.</p>
         ) : (
-          <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-8">
+          <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-6 md:gap-8">
             {publications.map((p, i) => (
               <PublicationCard key={i} pub={p} />
             ))}
@@ -353,7 +353,7 @@ function FlipCard({ project }) {
         </div>
 
         {/* BACK */}
-        <div className="absolute w-full h-full backface-hidden rotate-y-180 rounded-xl p-6 bg-white/10 backdrop-blur-lg border border-white/10 flex items-center justify-center text-center">
+        <div className="absolute w-full h-full backface-hidden rotate-y-180 rounded-xl p-6 bg-white/10 backdrop-blur-lg border border-white/10 flex items-center justify-center text-center overflow-y-auto">
           <p className="text-gray-200 text-sm">{project.summary}</p>
         </div>
       </div>
@@ -363,8 +363,8 @@ function FlipCard({ project }) {
 
 function HackathonCard({ hackathon }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur p-6 flex flex-col gap-3 hover:border-white/20 transition">
-      <div className="flex items-start justify-between gap-4">
+    <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur p-5 md:p-6 flex flex-col gap-3 hover:border-white/20 transition">
+      <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-4">
         <h3 className="text-base font-bold leading-snug">{hackathon.name}</h3>
         {hackathon.award && (
           <span className="text-xs px-2 py-1 bg-yellow-400/10 text-yellow-300 rounded whitespace-nowrap">
@@ -399,14 +399,14 @@ function HackathonCard({ hackathon }) {
 
 function CertificationCard({ cert }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur p-6 flex items-center gap-4 hover:border-white/20 transition">
+    <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur p-5 md:p-6 flex items-center gap-4 hover:border-white/20 transition">
       {cert.image && (
         <img
           src={cert.image}
           className="w-12 h-12 object-contain rounded bg-white/10 p-1 flex-shrink-0"
         />
       )}
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1 min-w-0">
         <h3 className="text-base font-bold leading-snug">{cert.name}</h3>
         <p className="text-xs text-white/50">{cert.issuer} · {cert.date}</p>
         {cert.link && cert.link !== "#" && (
@@ -425,7 +425,7 @@ function CertificationCard({ cert }) {
 
 function PublicationCard({ pub }) {
   return (
-    <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur p-6 flex flex-col gap-3 hover:border-white/20 transition">
+    <div className="rounded-xl border border-white/10 bg-white/5 backdrop-blur p-5 md:p-6 flex flex-col gap-3 hover:border-white/20 transition">
       <h3 className="text-base font-bold leading-snug">{pub.title}</h3>
       <p className="text-xs text-white/50">
         {pub.venue} · {pub.date}

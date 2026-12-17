@@ -61,7 +61,7 @@ export default function About() {
   }, [heroLineIndex, heroCharIndex, heroDone])
 
   return (
-    <section id="about" className="min-h-screen py-16 px-6 flex flex-col items-center justify-center gap-6">
+    <section id="about" className="min-h-screen pt-24 pb-16 md:py-16 px-4 md:px-6 flex flex-col items-center justify-center gap-6">
 
       {/* ── Hero typing text ── */}
       <div className="text-center font-mono space-y-1">
@@ -69,9 +69,9 @@ export default function About() {
           <p
             key={i}
             className={`leading-snug ${i === 0
-                ? "text-3xl md:text-5xl font-bold text-white"
+                ? "text-2xl sm:text-3xl md:text-5xl font-bold text-white"
                 : i === 1
-                  ? "text-lg md:text-2xl text-cyan-400"
+                  ? "text-base sm:text-lg md:text-2xl text-cyan-400"
                   : "text-sm md:text-base text-white/40"
               }`}
           >
@@ -85,10 +85,10 @@ export default function About() {
       <div className="max-w-5xl w-full rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur overflow-hidden grid md:grid-cols-[340px_1fr]">
 
         {/* ── LEFT panel ── */}
-        <div className="flex flex-col items-center justify-center gap-5 p-8 border-r border-white/10">
+        <div className="flex flex-col items-center justify-center gap-5 p-6 md:p-8 border-b md:border-b-0 md:border-r border-white/10">
           <img
             src="logos/me_pt2.jpeg"
-            className="w-56 h-56 md:w-72 md:h-72 rounded-xl object-cover object-[center_20%] ring-2 ring-cyan-500/30"
+            className="w-48 h-48 sm:w-56 sm:h-56 md:w-72 md:h-72 rounded-xl object-cover object-[center_20%] ring-2 ring-cyan-500/30"
           />
 
           <div className="text-center">
@@ -117,7 +117,7 @@ export default function About() {
         </div>
 
         {/* ── RIGHT panel: terminal ── */}
-        <div className="flex flex-col font-mono text-sm">
+        <div className="flex flex-col font-mono text-xs sm:text-sm min-w-0">
 
           {/* title bar */}
           <div className="flex items-center gap-2 px-5 py-3 border-b border-white/10 bg-white/[0.02]">
@@ -128,9 +128,9 @@ export default function About() {
           </div>
 
           {/* code body */}
-          <div className="p-6 flex-1 space-y-2">
+          <div className="p-4 sm:p-6 flex-1 space-y-2">
             {lines.slice(0, typed).map((l, i) => (
-              <div key={i} className="flex gap-1.5 leading-relaxed">
+              <div key={i} className="flex flex-wrap gap-1.5 leading-relaxed break-words">
                 <span className="text-purple-400">{l.prefix}</span>
                 <span className="text-cyan-300">{l.name}</span>
                 <span className="text-white/30">=</span>
@@ -139,7 +139,7 @@ export default function About() {
                     {l.value}
                   </span>
                 ) : (
-                  <span className="text-emerald-300">{l.value}</span>
+                  <span className="text-emerald-300 break-words">{l.value}</span>
                 )}
                 {i === typed - 1 && typed < lines.length && (
                   <span className="inline-block w-[2px] h-[1em] bg-cyan-400 animate-pulse ml-0.5 translate-y-[3px]" />
@@ -149,7 +149,7 @@ export default function About() {
           </div>
 
           {/* about me footer */}
-          <div className="px-6 pb-6 pt-4 border-t border-white/10">
+          <div className="px-4 sm:px-6 pb-6 pt-4 border-t border-white/10">
             <p className="text-xs text-white/25 mb-2 font-mono">// about me</p>
             <p className="text-sm text-white/60 font-sans leading-relaxed">
               I build reliable backend systems and full-stack products, from database design to CI/CD and production deploys. Lately I’ve been focused on making AI agents safe to ship.

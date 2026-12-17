@@ -9,7 +9,7 @@ export default function App(){
 
 return(
 
-<div className="gradient-bg min-h-screen text-white">
+<div className="gradient-bg min-h-screen text-white overflow-x-hidden">
 
 <Navbar/>
 
